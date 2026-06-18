@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Love Letter To You</title>
+    <!-- Tailwind CSS for sleek layouts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght=0,400;0,700;1,400&family=Poppins:wght=200;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0b070d;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .serif-title {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.2em;
+        }
+
+        .letter-body {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Neon Crimson Text & Glow Effects */
+        .neon-text {
+            color: #ff2e63;
+            text-shadow: 0 0 10px rgba(255, 46, 99, 0.6), 0 0 20px rgba(255, 46, 99, 0.3);
+        }
+
+        .crimson-glow {
+            box-shadow: 0 0 25px rgba(255, 46, 99, 0.15);
+        }
+
+        /* Smooth page transition utility */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pulsing Text Heart Animation */
+        @keyframes heartPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); text-shadow: 0 0 25px rgba(255, 46, 99, 0.8); }
+            100% { transform: scale(1); }
+        }
+        .animate-heart {
+            animation: heartPulse 2.5s infinite ease-in-out;
+        }
+
+        /* Custom Scroll Snap for clean full-page sections */
+        .snap-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: auto;
+            height: 100vh;
+        }
+        .snap-section {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+        
+        /* Hide scrollbars but keep functionality */
+        .snap-container::-webkit-scrollbar {
+            display: none;
+        }
+        .snap-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="w-full min-h-screen bg-[#0b070d]">
+
+    <!-- SIDE NAVIGATION DOTS (Always visible) -->
+    <nav id="side-nav" class="fixed right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-4">
+        <a href="#intro-screen" class="w-3 h-3 rounded-full border border-red-600/50 bg-red-600 transition-all duration-300 hover:bg-red-500 hover:scale-125" title="Intro"></a>
+        <a href="#section-letter" class="w-3 h-3 rounded-full border border-red-600/50 bg-transparent transition-all duration-300 hover:bg-red-500 hover:scale-125" title="Letter"></a>
+        <a href="#section-heart" class="w-3 h-3 rounded-full border border-red-600/50 bg-transparent transition-all duration-300 hover:bg-red-500 hover:scale-125" title="My Heart"></a>
+        <a href="#section-memories" class="w-3 h-3 rounded-full border border-red-600/50 bg-transparent transition-all duration-300 hover:bg-red-500 hover:scale-125" title="Memories"></a>
+        <a href="#section-countdown" class="w-3 h-3 rounded-full border border-red-600/50 bg-transparent transition-all duration-300 hover:bg-red-500 hover:scale-125" title="Time Together"></a>
+        <a href="#section-footer" class="w-3 h-3 rounded-full border border-red-600/50 bg-transparent transition-all duration-300 hover:bg-red-500 hover:scale-125" title="Forever"></a>
+    </nav>
+
+    <!-- WRAPPER FOR SNAP SCROLLING -->
+    <div id="scroll-wrapper" class="w-full h-screen snap-container">
+
+        <!-- SECTION 1: THE INTRO OVERLAY -->
+        <section id="intro-screen" class="w-full h-screen flex flex-col items-center justify-center text-center p-6 relative snap-section">
+            <p class="text-xs tracking-widest text-gray-500 uppercase mb-4 serif-title">A Love Letter To You</p>
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 italic text-white tracking-wide">I Love <span class="neon-text font-normal not-italic">You</span></h1>
+            <p class="text-gray-400 italic text-sm max-w-xs sm:max-w-md mx-auto mb-12">"In every silence, every heartbeat, it has always been you."</p>
+            
+            <button onclick="scrollToId('section-letter')" class="relative group border border-red-600/40 text-xs tracking-widest uppercase px-8 py-4 rounded-md bg-transparent overflow-hidden transition-all duration-500 serif-title hover:border-red-500">
+                <!-- Hover background sweep effect -->
+                <span class="absolute inset-0 w-full h-full bg-red-600/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
+                <span class="relative text-gray-200 group-hover:text-red-500 transition-colors duration-300">Read My Letter</span>
+            </button>
+        </section>
+
+        <!-- MAIN CONTENT CONTAINER (Fully accessible and unhidden) -->
+        <main id="story-content">
+
+            <!-- SECTION 2: THE TYPED LETTER (HEALING & BEAUTY PRAISE) -->
+            <section id="section-letter" class="w-full h-screen flex flex-col items-center justify-center p-6 relative snap-section">
+                <div class="fade-in-section w-full max-w-2xl bg-zinc-950/40 border border-zinc-900/80 p-8 md:p-12 rounded-xl crimson-glow backdrop-blur-sm">
+                    <h2 class="text-red-500 font-semibold mb-6 text-sm tracking-wider uppercase tracking-[0.15em]">My Dearest,</h2>
+                    <div id="typewriter-text" class="letter-body italic text-gray-300 leading-relaxed text-base md:text-lg space-y-4">
+                        <!-- Text injected dynamically by Javascript for typewriter effect -->
+                    </div>
+                    <p class="text-red-500 font-semibold mt-8 text-sm tracking-wider text-right italic">With all my heart ❤️</p>
+                </div>
+
+                <!-- Navigation Arrow -->
+                <button onclick="scrollToId('section-heart')" class="absolute bottom-10 flex flex-col items-center group text-gray-500 hover:text-red-500 transition-colors duration-300">
+                    <span class="text-[10px] tracking-widest uppercase mb-1 font-mono">View Next</span>
+                    <span class="text-xl transform group-hover:translate-y-1 transition-transform duration-300">↓</span>
+                </button>
+            </section>
+
+            <!-- SECTION 3: THE TEXT STRING HEART -->
+            <section id="section-heart" class="w-full h-screen flex flex-col items-center justify-center p-6 text-center relative snap-section">
+                <div class="fade-in-section">
+                    <div class="animate-heart text-[8px] sm:text-[10px] md:text-xs font-mono text-red-600/70 leading-none select-none tracking-widest whitespace-pre inline-block transition-colors duration-500 hover:text-red-500">
+  I Love You I Love You             I Love You I Love You
+I Love You I Love You I Love   I Love You I Love You I Love You
+I Love You I Love You I Love You I Love You I Love You I Love You
+ I Love You I Love You I Love You I Love You I Love You I Love
+   I Love You I Love You I Love You I Love You I Love You I
+     I Love You I Love You I Love You I Love You I Love
+       I Love You I Love You I Love You I Love You
+         I Love You I Love You I Love You I
+           I Love You I Love You I Love
+             I Love You I Love You
+               I Love You I
+                 I Love
+                   I
+                    </div>
+                    <p class="text-xs text-gray-500 italic mt-8 transition-colors duration-300 hover:text-gray-400">Every string, every pixel... all yours.</p>
+                </div>
+
+                <!-- Navigation Arrow -->
+                <button onclick="scrollToId('section-memories')" class="absolute bottom-10 flex flex-col items-center group text-gray-500 hover:text-red-500 transition-colors duration-300">
+                    <span class="text-[10px] tracking-widest uppercase mb-1 font-mono">View Memories</span>
+                    <span class="text-xl transform group-hover:translate-y-1 transition-transform duration-300">↓</span>
+                </button>
+            </section>
+
+            <!-- SECTION 4: MEMORIES / TIMELINE -->
+            <section id="section-memories" class="w-full h-screen flex flex-col items-center justify-center p-6 relative snap-section">
+                <div class="fade-in-section w-full max-w-3xl space-y-8">
+                    <h3 class="serif-title text-center text-xl md:text-2xl text-red-500 tracking-widest mb-6">Every Moment With You</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                        <!-- Late Nights -->
+                        <div class="group bg-zinc-950/40 p-6 rounded-lg border border-zinc-900/60 transition-all duration-500 hover:border-red-500/50 hover:bg-zinc-950/80 hover:-translate-y-1">
+                            <div class="text-2xl mb-3 transform group-hover:scale-110 transition-transform duration-300">🌙</div>
+                            <h4 class="font-semibold text-red-400 text-sm mb-2 group-hover:text-red-500 transition-colors">Late Nights</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">Those late hours where the rest of the world fades and it's just your voice on the line.</p>
+                        </div>
+                        <!-- Sweet Mornings -->
+                        <div class="group bg-zinc-950/40 p-6 rounded-lg border border-zinc-900/60 transition-all duration-500 hover:border-red-500/50 hover:bg-zinc-950/80 hover:-translate-y-1">
+                            <div class="text-2xl mb-3 transform group-hover:scale-110 transition-transform duration-300">☀️</div>
+                            <h4 class="font-semibold text-red-400 text-sm mb-2 group-hover:text-red-500 transition-colors">Good Mornings</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">Waking up knowing that the very first thought in my mind belongs exclusively to you.</p>
+                        </div>
+                        <!-- Your Laugh -->
+                        <div class="group bg-zinc-950/40 p-6 rounded-lg border border-zinc-900/60 transition-all duration-500 hover:border-red-500/50 hover:bg-zinc-950/80 hover:-translate-y-1">
+                            <div class="text-2xl mb-3 transform group-hover:scale-110 transition-transform duration-300">✨</div>
+                            <h4 class="font-semibold text-red-400 text-sm mb-2 group-hover:text-red-500 transition-colors">Your Laugh</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">The most beautiful melody in existence. It washes away any bad day in an instant.</p>
+                        </div>
+                        <!-- Easy Devotion -->
+                        <div class="group bg-zinc-950/40 p-6 rounded-lg border border-zinc-900/60 transition-all duration-500 hover:border-red-500/50 hover:bg-zinc-950/80 hover:-translate-y-1">
+                            <div class="text-2xl mb-3 transform group-hover:scale-110 transition-transform duration-300">💫</div>
+                            <h4 class="font-semibold text-red-400 text-sm mb-2 group-hover:text-red-500 transition-colors">Easy Devotion</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">Loving you is simple, natural, and absolute. It's the easiest decision I make every single day.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Arrow -->
+                <button onclick="scrollToId('section-countdown')" class="absolute bottom-10 flex flex-col items-center group text-gray-500 hover:text-red-500 transition-colors duration-300">
+                    <span class="text-[10px] tracking-widest uppercase mb-1 font-mono">View Counter</span>
+                    <span class="text-xl transform group-hover:translate-y-1 transition-transform duration-300">↓</span>
+                </button>
+            </section>
+
+            <!-- SECTION 5: MINIMALIST TIMELINE COUNTDOWN -->
+            <section id="section-countdown" class="w-full h-screen flex flex-col items-center justify-center p-6 text-center relative snap-section">
+                <div class="fade-in-section space-y-6 w-full max-w-md">
+                    <p class="text-xs tracking-widest text-gray-500 uppercase serif-title">Time Spent Loving You</p>
+                    
+                    <!-- Grid Counter Box -->
+                    <div class="grid grid-cols-4 gap-3 font-mono text-center">
+                        <div class="bg-zinc-950 border border-zinc-900 p-4 rounded-lg transition-colors duration-300 hover:border-red-500/50">
+                            <span id="count-days" class="text-2xl md:text-3xl font-bold text-red-500">000</span>
+                            <p class="text-[9px] text-gray-500 uppercase mt-1">Days</p>
+                        </div>
+                        <div class="bg-zinc-950 border border-zinc-900 p-4 rounded-lg transition-colors duration-300 hover:border-red-500/50">
+                            <span id="count-hours" class="text-2xl md:text-3xl font-bold text-red-500">00</span>
+                            <p class="text-[9px] text-gray-500 uppercase mt-1">Hours</p>
+                        </div>
+                        <div class="bg-zinc-950 border border-zinc-900 p-4 rounded-lg transition-colors duration-300 hover:border-red-500/50">
+                            <span id="count-mins" class="text-2xl md:text-3xl font-bold text-red-500">00</span>
+                            <p class="text-[9px] text-gray-500 uppercase mt-1">Mins</p>
+                        </div>
+                        <div class="bg-zinc-950 border border-zinc-900 p-4 rounded-lg transition-colors duration-300 hover:border-red-500/50">
+                            <span id="count-secs" class="text-2xl md:text-3xl font-bold text-red-500">00</span>
+                            <p class="text-[9px] text-gray-500 uppercase mt-1">Secs</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-red-500/70 italic mt-2">...and counting forever.</p>
+                </div>
+
+                <!-- Navigation Arrow -->
+                <button onclick="scrollToId('section-footer')" class="absolute bottom-10 flex flex-col items-center group text-gray-500 hover:text-red-500 transition-colors duration-300">
+                    <span class="text-[10px] tracking-widest uppercase mb-1 font-mono">View Final</span>
+                    <span class="text-xl transform group-hover:translate-y-1 transition-transform duration-300">↓</span>
+                </button>
+            </section>
+
+            <!-- SECTION 6: FINAL FOOTER SIGN-OFF -->
+            <section id="section-footer" class="w-full h-screen flex flex-col items-center justify-center p-6 text-center snap-section">
+                <div class="fade-in-section space-y-4">
+                    <p class="serif-title text-sm md:text-base text-gray-400 tracking-widest">For You, Always</p>
+                    <div class="text-4xl text-red-600 animate-pulse select-none filter drop-shadow-[0_0_15px_rgba(255,46,99,0.6)]">🌹</div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Smoothly scrolls to a designated section target 
+        function scrollToId(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- TYPEWRITER SYSTEM (HEALING & BEAUTY IMAGERY) ---
+        const letterParagraphs = [
+            "Words always seem to fail when I try to describe your grace. You are a masterpiece, a breathtaking vision of beauty that commands the room without making a sound. Your elegance isn't just in the way you smile or how the light catches your eyes—it lives in the unmatched warmth of your soul and the pure kindness you give to the world.",
+            "Before you walked into my life, there were quiet aches and shadows of old routines I thought would never change. But you arrived like a soothing balm, healing parts of me I didn't even know were broken. Your love has a quiet power; it mends the fractures, silences the storms, and builds a beautiful sanctuary where my heart finally feels completely safe.",
+            "You are my magnificent restoration, the art that colored my gray world, and the light that guided me home. I love you not just for the radiant glow you carry, but for the profound healing and beautiful peace I find whenever I am by your side. Thank you for being my absolute prettiest reality."
+        ];
+
+        function startTypewriter() {
+            const container = document.getElementById('typewriter-text');
+            if (container.innerHTML.trim() !== "") return; 
+
+            let currentParaIdx = 0;
+            let currentCharIdx = 0;
+
+            function type() {
+                if (currentParaIdx < letterParagraphs.length) {
+                    if (currentCharIdx === 0) {
+                        const p = document.createElement('p');
+                        p.className = "mb-4 text-justify";
+                        container.appendChild(p);
+                    }
+
+                    const currentParagraphElements = container.getElementsByTagName('p');
+                    const activeP = currentParagraphElements[currentParagraphElements.length - 1];
+                    
+                    activeP.textContent += letterParagraphs[currentParaIdx].charAt(currentCharIdx);
+                    currentCharIdx++;
+
+                    if (currentCharIdx < letterParagraphs[currentParaIdx].length) {
+                        setTimeout(type, 20); 
+                    } else {
+                        currentParaIdx++;
+                        currentCharIdx = 0;
+                        setTimeout(type, 600); 
+                    }
+                }
+            }
+            type();
+        }
+
+        // --- COUNTER SYSTEM ---
+        const startDate = new Date("October 12, 2024 00:00:00").getTime();
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const difference = now - startDate;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("count-days").textContent = String(days).padStart(3, '0');
+            document.getElementById("count-hours").textContent = String(hours).padStart(2, '0');
+            document.getElementById("count-mins").textContent = String(minutes).padStart(2, '0');
+            document.getElementById("count-secs").textContent = String(seconds).padStart(2, '0');
+        }, 1000);
+
+        // --- SCROLL ANIMATION & TYPEWRITER TRIGGER EVENT OBSERVER ---
+        function initScrollAnimations() {
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observerOptions = { threshold: 0.25 };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Check if we entered the letter section to naturally trigger the typewriter
+                        if (entry.target.closest('#section-letter')) {
+                            startTypewriter();
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+        }
+
+        // --- SIDE NAV ACTIVE DOT TRACKER ---
+        function initSideNavTracker() {
+            const sections = document.querySelectorAll('section');
+            const navDots = document.querySelectorAll('#side-nav a');
+            
+            const scrollContainer = document.getElementById('scroll-wrapper');
+            scrollContainer.addEventListener('scroll', () => {
+                let currentSectionId = "";
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollContainer.scrollTop >= sectionTop - window.innerHeight / 2) {
+                        currentSectionId = section.getAttribute('id');
+                    }
+                });
+
+                navDots.forEach(dot => {
+                    if (dot.getAttribute('href') === `#${currentSectionId}`) {
+                        dot.classList.remove('bg-transparent');
+                        dot.classList.add('bg-red-600', 'scale-125');
+                    } else {
+                        dot.classList.add('bg-transparent');
+                        dot.classList.remove('bg-red-600', 'scale-125');
+                    }
+                });
+            });
+        }
+
+        // Initialize monitoring scripts immediately on load
+        window.addEventListener('DOMContentLoaded', () => {
+            initScrollAnimations();
+            initSideNavTracker();
+        });
+    </script>
+</body>
+</html>
